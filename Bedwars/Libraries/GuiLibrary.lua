@@ -94,10 +94,10 @@ end
 function GuiLibrary.Functions.CreateMobileUIGridLayout(Parent)
 	local MobileUIGridLayout = Instance.new("UIGridLayout")
 	
-	UIGridLayout.Parent = Parent
+	MobileUIGridLayout.Parent = Parent
 
-	UIGridLayout.CellPadding = UDim2.new(0.05, 0, 0.05, 0)
-	UIGridLayout.CellSize = UDim2.new(0.15, 0, 0.25, 0)
+	MobileUIGridLayout.CellPadding = UDim2.new(0.05, 0, 0.05, 0)
+	MobileUIGridLayout.CellSize = UDim2.new(0.15, 0, 0.25, 0)
 	
 	return MobileUIGridLayout
 end
