@@ -118,6 +118,22 @@ function GuiLibrary.Functions.Create(Parent)
 	return KeybindBackground
 end
 
+function GuiLibrary.Functions.CreateKeybindBackground(Parent)
+	local KeybindBackground = Instance.new("Frame")
+	
+	KeybindBackground.Parent = Parent
+	KeybindBackground.Name = "Background"
+
+	KeybindBackground.BackgroundColor3 = Color3.new(0, 0, 0)
+	KeybindBackground.BackgroundTransparency = 0.1
+	KeybindBackground.BorderSizePixel = 0
+	KeybindBackground.Position = UDim2.new(0.357, 0, 0.603, 0)
+	KeybindBackground.Visible = false
+	KeybindBackground.Size = UDim2.new(0.287, 0, 0.175, 0)
+
+	return KeybindBackground
+end
+
 function GuiLibrary.Functions.CreateKeybindBackgroundUICorner(Parent)
 	local KeybindBackgroundUICorner = Instance.new("UICorner")
 	
