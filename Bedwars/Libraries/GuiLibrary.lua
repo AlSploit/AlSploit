@@ -245,206 +245,207 @@ function GuiLibrary.CreateAlSploitLoader(Parent)
 	
 local LoadingFrame = Instance.new("ImageLabel")
 
-local UICorner = Instance.new("UICorner")
-local UIStroke = Instance.new("UIStroke")
+	local UICorner = Instance.new("UICorner")
+	local UIStroke = Instance.new("UIStroke")
 
-local Title = Instance.new("ImageLabel")
+	local Title = Instance.new("ImageLabel")
 
-local LoadingBar = Instance.new("Frame")
+	local LoadingBar = Instance.new("Frame")
 
-local UICorner_2 = Instance.new("UICorner")
-local UIStroke_2 = Instance.new("UIStroke")
-local UIGradient = Instance.new("UIGradient")
+	local UICorner_2 = Instance.new("UICorner")
+	local UIStroke_2 = Instance.new("UIStroke")
+	local UIGradient = Instance.new("UIGradient")
 
-local Fill = Instance.new("Frame")
-local UICorner_3 = Instance.new("UICorner")
-local UIGradient_2 = Instance.new("UIGradient")
+	local Fill = Instance.new("Frame")
+	local UICorner_3 = Instance.new("UICorner")
+	local UIGradient_2 = Instance.new("UIGradient")
 
-local Percentage = Instance.new("TextLabel")
-local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+	local Percentage = Instance.new("TextLabel")
+	local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
 
-local DiscordUsername = Instance.new("TextLabel")
-local UITextSizeConstraint_2 = Instance.new("UITextSizeConstraint")
+	local DiscordUsername = Instance.new("TextLabel")
+	local UITextSizeConstraint_2 = Instance.new("UITextSizeConstraint")
 
-local DiscordServer = Instance.new("TextLabel")
-local UITextSizeConstraint_3 = Instance.new("UITextSizeConstraint")
+	local DiscordServer = Instance.new("TextLabel")
+	local UITextSizeConstraint_3 = Instance.new("UITextSizeConstraint")
 
-local AlSpoitBlatant = Instance.new("TextButton")
+	local AlSpoitBlatant = Instance.new("TextButton")
 
-local UICorner_4 = Instance.new("UICorner")
-local UIStroke_3 = Instance.new("UIStroke")
-local UIGradient_3 = Instance.new("UIGradient")
+	local UICorner_4 = Instance.new("UICorner")
+	local UIStroke_3 = Instance.new("UIStroke")
+	local UIGradient_3 = Instance.new("UIGradient")
 
-local AlSploitGhostB = Instance.new("TextButton")
+	local AlSploitGhostB = Instance.new("TextButton")
 
-local UICorner_5 = Instance.new("UICorner")
-local UIStroke_4 = Instance.new("UIStroke")
-local UIGradient_4 = Instance.new("UIGradient")
+	local UICorner_5 = Instance.new("UICorner")
+	local UIStroke_4 = Instance.new("UIStroke")
+	local UIGradient_4 = Instance.new("UIGradient")
 
-local Socials = Instance.new("TextLabel")
-local UITextSizeConstraint_4 = Instance.new("UITextSizeConstraint")
+	local Socials = Instance.new("TextLabel")
+	local UITextSizeConstraint_4 = Instance.new("UITextSizeConstraint")
 
-LoadingFrame.Parent = Parent
-LoadingFrame.Name = "LoadingFrame"
-LoadingFrame.BorderSizePixel = 0
-LoadingFrame.AnchorPoint = Vector2.new(0.5, 0.5)
-LoadingFrame.BackgroundColor3 = Color3.fromRGB(12, 13, 25)
-LoadingFrame.BackgroundTransparency = 0.05
-LoadingFrame.ImageColor3 = Color3.fromRGB(35, 25, 65)
-LoadingFrame.ScaleType = Enum.ScaleType.Crop
-LoadingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
-LoadingFrame.Image = "rbxassetid://17100395362"
-LoadingFrame.Size = UDim2.new(0.479, 0, 0.461, 0)
+	LoadingFrame.Parent = Parent
+	LoadingFrame.Name = "LoadingFrame"
 
-UICorner.CornerRadius = UDim.new(0, 18)
-UICorner.Parent = LoadingFrame
+	LoadingFrame.BorderSizePixel = 0
+	LoadingFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+	LoadingFrame.ImageColor3 = Color3.new(0.85, 0.12, 0.16)
+	LoadingFrame.ScaleType = Enum.ScaleType.Crop
+	LoadingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+	LoadingFrame.Image = "rbxassetid://17100395362"
+	LoadingFrame.Size = UDim2.new(0.479, 0, 0.461, 0)
 
-UIStroke.Parent = LoadingFrame
-UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke.Color = Color3.fromRGB(145, 85, 255)
-UIStroke.Thickness = 1.5
-UIStroke.Transparency = 0.2
+	UICorner.CornerRadius = UDim.new(0.03, 0)
+	UICorner.Parent = LoadingFrame
 
-Title.Parent = LoadingFrame
-Title.Name = "Title"
-Title.BackgroundTransparency = 1
-Title.BorderSizePixel = 0
-Title.ScaleType = Enum.ScaleType.Fit
-Title.Position = UDim2.new(0.05, 0, 0.035, 0)
-Title.Image = "rbxassetid://17100452624"
-Title.Size = UDim2.new(0.9, 0, 0.29, 0)
+	UIStroke.Parent = LoadingFrame
 
-LoadingBar.Parent = LoadingFrame
-LoadingBar.Name = "LoadingBar"
-LoadingBar.BorderSizePixel = 0
-LoadingBar.BackgroundColor3 = Color3.fromRGB(28, 29, 47)
-LoadingBar.Position = UDim2.new(0.08, 0, 0.465, 0)
-LoadingBar.Size = UDim2.new(0.84, 0, 0.025, 0)
+	UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	UIStroke.Color = Color3.new(1, 0.84, 0.45)
 
-UICorner_2.CornerRadius = UDim.new(1, 0)
-UICorner_2.Parent = LoadingBar
+	Title.Parent = LoadingFrame
+	Title.Name = "Title"
 
-UIGradient.Parent = LoadingBar
-UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 25, 45)), ColorSequenceKeypoint.new(1, Color3.fromRGB(45, 35, 75))}
+	Title.BackgroundTransparency = 1
+	Title.BorderSizePixel = 0
+	Title.ScaleType = Enum.ScaleType.Fit
+	Title.Position = UDim2.new(0, 0, 0.044, 0)
+	Title.Image = "rbxassetid://17100452624"
+	Title.Size = UDim2.new(1, 0, 0.642, 0)
 
-UIStroke_2.Parent = LoadingBar
-UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_2.Color = Color3.fromRGB(120, 85, 200)
-UIStroke_2.Transparency = 0.5
+	LoadingBar.Parent = LoadingFrame
+	LoadingBar.Name = "LoadingBar"
 
-Fill.Parent = LoadingBar
-Fill.Name = "Fill"
-Fill.BorderSizePixel = 0
-Fill.BackgroundColor3 = Color3.fromRGB(145, 85, 255)
-Fill.Size = UDim2.new(0, 0, 1, 0)
+	LoadingBar.BorderSizePixel = 0
+	LoadingBar.Position = UDim2.new(0.067, 0, 0.465, 0)
+	LoadingBar.Size = UDim2.new(0.853, 0, 0.028, 0)
 
-UIGradient_2.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(120, 65, 255)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(175, 95, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(65, 205, 255))}
-UIGradient_2.Parent = Fill
+	UICorner_2.CornerRadius = UDim.new(0.7, 0)
+	UICorner_2.Parent = LoadingBar
 
-UICorner_3.CornerRadius = UDim.new(1, 0)
-UICorner_3.Parent = Fill
+	UIGradient.Parent = LoadingBar
+	UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.65, 0.04, 0.08)), ColorSequenceKeypoint.new(1, Color3.new(0.18, 0.42, 0.20))}
 
-Percentage.Parent = LoadingFrame
-Percentage.Name = "Percentage"
-Percentage.BackgroundTransparency = 1
-Percentage.BorderSizePixel = 0
-Percentage.TextColor3 = Color3.fromRGB(235, 225, 255)
-Percentage.TextScaled = true
-Percentage.Position = UDim2.new(0.1, 0, 0.335, 0)
-Percentage.Size = UDim2.new(0.8, 0, 0.09, 0)
-Percentage.Font = Enum.Font.GothamBold
-Percentage.Text = "SELECT YOUR CONFIGURATION"
+	UIStroke_2.Parent = LoadingBar
 
-UITextSizeConstraint.Parent = Percentage
-UITextSizeConstraint.MaxTextSize = 18
+	UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	UIStroke_2.Color = Color3.new(1, 0.84, 0.45)
 
-DiscordUsername.Parent = LoadingFrame
-DiscordUsername.Name = "DiscordUsername"
-DiscordUsername.BackgroundTransparency = 1
-DiscordUsername.BorderSizePixel = 0
-DiscordUsername.TextColor3 = Color3.fromRGB(155, 155, 180)
-DiscordUsername.TextSize = 12
-DiscordUsername.Position = UDim2.new(0.03, 0, 0.72, 0)
-DiscordUsername.Size = UDim2.new(0.94, 0, 0.065, 0)
-DiscordUsername.Font = Enum.Font.GothamMedium
-DiscordUsername.Text = "Developed by godclutcher, with the help of Near, Stav, Blank, Hamza, Piston, Sown, Max & others."
+	Fill.Parent = LoadingBar
+	Fill.Name = "Fill"
 
-UITextSizeConstraint_2.Parent = DiscordUsername
-UITextSizeConstraint_2.MaxTextSize = 13
+	Fill.BorderSizePixel = 0
+	Fill.Size = UDim2.new(0, 0, 1, 0)
 
-DiscordServer.Parent = LoadingFrame
-DiscordServer.Name = "DiscordServer"
-DiscordServer.BackgroundTransparency = 1
-DiscordServer.BorderSizePixel = 0
-DiscordServer.TextScaled = true
-DiscordServer.TextColor3 = Color3.fromRGB(105, 195, 255)
-DiscordServer.Position = UDim2.new(0.05, 0, 0.81, 0)
-DiscordServer.Size = UDim2.new(0.9, 0, 0.065, 0)
-DiscordServer.Font = Enum.Font.GothamMedium
-DiscordServer.Text = "Discord Server: discord.gg/Msud9c5YRS"
+	UIGradient_2.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.12, 0.65, 0.25)), ColorSequenceKeypoint.new(1, Color3.new(0.85, 0.08, 0.12))}
+	UIGradient_2.Parent = Fill
 
-UITextSizeConstraint_3.Parent = DiscordServer
-UITextSizeConstraint_3.MaxTextSize = 14
+	UICorner_3.CornerRadius = UDim.new(0.7, 0)
+	UICorner_3.Parent = Fill
 
-AlSpoitBlatant.Parent = LoadingFrame
-AlSpoitBlatant.Name = "AlSpoitBlatant"
-AlSpoitBlatant.BackgroundColor3 = Color3.fromRGB(35, 25, 65)
-AlSpoitBlatant.BorderSizePixel = 0
-AlSpoitBlatant.TextColor3 = Color3.fromRGB(245, 240, 255)
-AlSpoitBlatant.TextSize = 19
-AlSpoitBlatant.Position = UDim2.new(0.2, 0, 0.565, 0)
-AlSpoitBlatant.Size = UDim2.new(0.27, 0, 0.105, 0)
-AlSpoitBlatant.Font = Enum.Font.GothamBold
-AlSpoitBlatant.Text = "Blatant"
+	Percentage.Parent = LoadingFrame
+	Percentage.Name = "Percentage"
 
-UICorner_4.CornerRadius = UDim.new(0, 11)
-UICorner_4.Parent = AlSpoitBlatant
+	Percentage.BackgroundTransparency = 1
+	Percentage.BorderSizePixel = 0
+	Percentage.TextColor3 = Color3.new(1, 0.9, 0.65)
+	Percentage.TextScaled = true
+	Percentage.Position = UDim2.new(0.347, 0, 0.326, 0)
+	Percentage.Size = UDim2.new(0.294, 0, 0.139, 0)
+	Percentage.Font = Enum.Font.GothamBold
+	Percentage.Text = "Pick Blatant / Ghost"
 
-UIStroke_3.Parent = AlSpoitBlatant
-UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_3.Color = Color3.fromRGB(155, 95, 255)
-UIStroke_3.Thickness = 1.3
-UIStroke_3.Transparency = 0.15
+	UITextSizeConstraint.Parent = Percentage
+	UITextSizeConstraint.MaxTextSize = 20
 
-UIGradient_3.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 45, 145)), ColorSequenceKeypoint.new(1, Color3.fromRGB(35, 75, 125))}
-UIGradient_3.Parent = AlSpoitBlatant
+	DiscordUsername.Parent = LoadingFrame
+	DiscordUsername.Name = "DiscordUsername"
 
-AlSploitGhostB.Parent = LoadingFrame
-AlSploitGhostB.Name = "AlSploitGhost"
-AlSploitGhostB.BackgroundColor3 = Color3.fromRGB(35, 25, 65)
-AlSploitGhostB.BorderSizePixel = 0
-AlSploitGhostB.TextColor3 = Color3.fromRGB(245, 240, 255)
-AlSploitGhostB.TextSize = 19
-AlSploitGhostB.Position = UDim2.new(0.53, 0, 0.565, 0)
-AlSploitGhostB.Size = UDim2.new(0.27, 0, 0.105, 0)
-AlSploitGhostB.Font = Enum.Font.GothamBold
-AlSploitGhostB.Text = "Ghost"
+	DiscordUsername.BackgroundTransparency = 1
+	DiscordUsername.BorderSizePixel = 0
+	DiscordUsername.TextColor3 = Color3.new(1, 0.94, 0.85)
+	DiscordUsername.TextSize = 15.000
+	DiscordUsername.Position = UDim2.new(0, 0, 0.704, 0)
+	DiscordUsername.Size = UDim2.new(1, 0, 0.0972, 0)
+	DiscordUsername.Font = Enum.Font.GothamBold
+	DiscordUsername.Text = "Developed by godclutcher, with the help of Near, Stav, Blank, Hamza, Piston, Sown, Max & others."
 
-UICorner_5.CornerRadius = UDim.new(0, 11)
-UICorner_5.Parent = AlSploitGhostB
+	UITextSizeConstraint_2.Parent = DiscordUsername
+	UITextSizeConstraint_2.MaxTextSize = 16
 
-UIStroke_4.Parent = AlSploitGhostB
-UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-UIStroke_4.Color = Color3.fromRGB(75, 190, 255)
-UIStroke_4.Thickness = 1.3
-UIStroke_4.Transparency = 0.15
+	DiscordServer.Parent = LoadingFrame
+	DiscordServer.Name = "DiscordServer"
 
-UIGradient_4.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(45, 90, 155)), ColorSequenceKeypoint.new(1, Color3.fromRGB(35, 45, 100))}
-UIGradient_4.Parent = AlSploitGhostB
+	DiscordServer.BackgroundTransparency = 1
+	DiscordServer.BorderSizePixel = 0
+	DiscordServer.TextScaled = true
+	DiscordServer.TextColor3 = Color3.new(1, 0.84, 0.45)
+	DiscordServer.Position = UDim2.new(0, 0, 0.822, 0)
+	DiscordServer.Size = UDim2.new(1, 0, 0.069, 0)
+	DiscordServer.Font = Enum.Font.GothamMedium
+	DiscordServer.Text = "Discord Server: discord.gg/Msud9c5YRS"
 
-Socials.Parent = LoadingFrame
-Socials.Name = "Socials"
-Socials.BackgroundTransparency = 1
-Socials.BorderSizePixel = 0
-Socials.TextScaled = true
-Socials.TextColor3 = Color3.fromRGB(155, 155, 180)
-Socials.Position = UDim2.new(0.05, 0, 0.89, 0)
-Socials.Size = UDim2.new(0.9, 0, 0.06, 0)
-Socials.Font = Enum.Font.GothamMedium
-Socials.Text = "YouTube: @BedwarsShowcaser"
+	UITextSizeConstraint_3.Parent = DiscordServer
+	UITextSizeConstraint_3.MaxTextSize = 16
 
-UITextSizeConstraint_4.Parent = Socials
-UITextSizeConstraint_4.MaxTextSize = 14
+	AlSpoitBlatant.Parent = LoadingFrame
+	AlSpoitBlatant.Name = "AlSpoitBlatant"
+
+	AlSpoitBlatant.BackgroundColor3 = Color3.new(0.65, 0.04, 0.08)
+	AlSpoitBlatant.BorderSizePixel = 0
+	AlSpoitBlatant.TextSize = 25
+	AlSpoitBlatant.Position = UDim2.new(0.256, 0, 0.577, 0)
+	AlSpoitBlatant.Size = UDim2.new(0.135, 0, 0.09, 0)
+	AlSpoitBlatant.Font = Enum.Font.GothamBold
+	AlSpoitBlatant.Text = "Blatant"
+
+	UICorner_4.CornerRadius = UDim.new(0.1, 0)
+	UICorner_4.Parent = AlSpoitBlatant
+
+	UIStroke_3.Parent = AlSpoitBlatant
+
+	UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	UIStroke_3.Color = Color3.new(1, 0.84, 0.45)
+
+	UIGradient_3.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.5, 0.18)), ColorSequenceKeypoint.new(1, Color3.new(0.65, 0.04, 0.08))}
+	UIGradient_3.Parent = AlSpoitBlatant
+
+	AlSploitGhostB.Parent = LoadingFrame
+	AlSploitGhostB.Name = "AlSploitGhost"
+
+	AlSploitGhostB.BackgroundColor3 = Color3.new(0.65, 0.04, 0.08)
+	AlSploitGhostB.BorderSizePixel = 0
+	AlSploitGhostB.TextSize = 25
+	AlSploitGhostB.Position = UDim2.new(0.597, 0, 0.577, 0)
+	AlSploitGhostB.Size = UDim2.new(0.135, 0, 0.09, 0)
+	AlSploitGhostB.Font = Enum.Font.GothamBold
+	AlSploitGhostB.Text = "Ghost"
+
+	UICorner_5.CornerRadius = UDim.new(0.1, 0)
+	UICorner_5.Parent = AlSploitGhostB
+
+	UIStroke_4.Parent = AlSploitGhostB
+
+	UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	UIStroke_4.Color = Color3.new(1, 0.84, 0.45)
+
+	UIGradient_4.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.5, 0.18)), ColorSequenceKeypoint.new(1, Color3.new(0.65, 0.04, 0.08))}
+	UIGradient_4.Parent = AlSploitGhostB
+
+	Socials.Parent = LoadingFrame
+	Socials.Name = "Socials"
+
+	Socials.BackgroundTransparency = 1
+	Socials.BorderSizePixel = 0
+	Socials.TextColor3 = Color3.new(1, 0.84, 0.45)
+	Socials.TextScaled = true
+	Socials.Position = UDim2.new(0, 0, 0.89, 0)
+	Socials.Size = UDim2.new(1, 0, 0.069, 0)
+	Socials.Font = Enum.Font.GothamMedium
+	Socials.Text = "YouTube: @BedwarsShowcaser"
+
+	UITextSizeConstraint_4.Parent = Socials
+	UITextSizeConstraint_4.MaxTextSize = 16
 
 
 	return AlSpoitBlatant, AlSploitGhostB, LoadingFrame, Percentage, Fill
