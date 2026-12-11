@@ -289,7 +289,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	LoadingFrame.BorderSizePixel = 0
 	LoadingFrame.AnchorPoint = Vector2.new(0.5, 0.5)
-	LoadingFrame.ImageColor3 = Color3.new(0.85, 0.12, 0.16)
+	LoadingFrame.ImageColor3 = Color3.new(1, 1, 1)
 	LoadingFrame.ScaleType = Enum.ScaleType.Crop
 	LoadingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
 	LoadingFrame.Image = "rbxassetid://17100395362"
@@ -301,7 +301,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 	UIStroke.Parent = LoadingFrame
 
 	UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke.Color = Color3.new(1, 0.84, 0.45)
+	UIStroke.Color = Color3.new(1, 0.82, 0.38)
 
 	Title.Parent = LoadingFrame
 	Title.Name = "Title"
@@ -310,7 +310,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 	Title.BorderSizePixel = 0
 	Title.ScaleType = Enum.ScaleType.Fit
 	Title.Position = UDim2.new(0, 0, 0.044, 0)
-	Title.Image = "rbxassetid://17100452624"
+	Title.Image = "rbxassetid://17100452624"; Title.ImageColor3 = Color3.new(1, 0.88, 0.55)
 	Title.Size = UDim2.new(1, 0, 0.642, 0)
 
 	LoadingBar.Parent = LoadingFrame
@@ -324,12 +324,12 @@ local LoadingFrame = Instance.new("ImageLabel")
 	UICorner_2.Parent = LoadingBar
 
 	UIGradient.Parent = LoadingBar
-	UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.65, 0.04, 0.08)), ColorSequenceKeypoint.new(1, Color3.new(0.18, 0.42, 0.20))}
+	UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.35, 0.13)), ColorSequenceKeypoint.new(1, Color3.new(0.55, 0.04, 0.07))}
 
 	UIStroke_2.Parent = LoadingBar
 
 	UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_2.Color = Color3.new(1, 0.84, 0.45)
+	UIStroke_2.Color = Color3.new(1, 0.82, 0.38)
 
 	Fill.Parent = LoadingBar
 	Fill.Name = "Fill"
@@ -337,7 +337,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 	Fill.BorderSizePixel = 0
 	Fill.Size = UDim2.new(0, 0, 1, 0)
 
-	UIGradient_2.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.12, 0.65, 0.25)), ColorSequenceKeypoint.new(1, Color3.new(0.85, 0.08, 0.12))}
+	UIGradient_2.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.12, 0.65, 0.25)), ColorSequenceKeypoint.new(1, Color3.new(0.85, 0.12, 0.12))}
 	UIGradient_2.Parent = Fill
 
 	UICorner_3.CornerRadius = UDim.new(0.7, 0)
@@ -348,7 +348,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	Percentage.BackgroundTransparency = 1
 	Percentage.BorderSizePixel = 0
-	Percentage.TextColor3 = Color3.new(1, 0.9, 0.65)
+	Percentage.TextColor3 = Color3.new(1, 0.88, 0.58)
 	Percentage.TextScaled = true
 	Percentage.Position = UDim2.new(0.347, 0, 0.326, 0)
 	Percentage.Size = UDim2.new(0.294, 0, 0.139, 0)
@@ -363,7 +363,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	DiscordUsername.BackgroundTransparency = 1
 	DiscordUsername.BorderSizePixel = 0
-	DiscordUsername.TextColor3 = Color3.new(1, 0.94, 0.85)
+	DiscordUsername.TextColor3 = Color3.new(1, 1, 1)
 	DiscordUsername.TextSize = 15.000
 	DiscordUsername.Position = UDim2.new(0, 0, 0.704, 0)
 	DiscordUsername.Size = UDim2.new(1, 0, 0.0972, 0)
@@ -379,7 +379,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 	DiscordServer.BackgroundTransparency = 1
 	DiscordServer.BorderSizePixel = 0
 	DiscordServer.TextScaled = true
-	DiscordServer.TextColor3 = Color3.new(1, 0.84, 0.45)
+	DiscordServer.TextColor3 = Color3.new(1, 0.82, 0.38)
 	DiscordServer.Position = UDim2.new(0, 0, 0.822, 0)
 	DiscordServer.Size = UDim2.new(1, 0, 0.069, 0)
 	DiscordServer.Font = Enum.Font.GothamMedium
@@ -391,9 +391,9 @@ local LoadingFrame = Instance.new("ImageLabel")
 	AlSpoitBlatant.Parent = LoadingFrame
 	AlSpoitBlatant.Name = "AlSpoitBlatant"
 
-	AlSpoitBlatant.BackgroundColor3 = Color3.new(0.65, 0.04, 0.08)
+	AlSpoitBlatant.BackgroundColor3 = Color3.new(0.08, 0.35, 0.13)
 	AlSpoitBlatant.BorderSizePixel = 0
-	AlSpoitBlatant.TextSize = 25
+	AlSpoitBlatant.TextSize = 25; AlSpoitBlatant.TextColor3 = Color3.new(1, 1, 1)
 	AlSpoitBlatant.Position = UDim2.new(0.256, 0, 0.577, 0)
 	AlSpoitBlatant.Size = UDim2.new(0.135, 0, 0.09, 0)
 	AlSpoitBlatant.Font = Enum.Font.GothamBold
@@ -405,17 +405,17 @@ local LoadingFrame = Instance.new("ImageLabel")
 	UIStroke_3.Parent = AlSpoitBlatant
 
 	UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_3.Color = Color3.new(1, 0.84, 0.45)
+	UIStroke_3.Color = Color3.new(1, 0.82, 0.38)
 
-	UIGradient_3.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.5, 0.18)), ColorSequenceKeypoint.new(1, Color3.new(0.65, 0.04, 0.08))}
+	UIGradient_3.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.42, 0.16)), ColorSequenceKeypoint.new(1, Color3.new(0.55, 0.04, 0.07))}
 	UIGradient_3.Parent = AlSpoitBlatant
 
 	AlSploitGhostB.Parent = LoadingFrame
 	AlSploitGhostB.Name = "AlSploitGhost"
 
-	AlSploitGhostB.BackgroundColor3 = Color3.new(0.65, 0.04, 0.08)
+	AlSploitGhostB.BackgroundColor3 = Color3.new(0.08, 0.35, 0.13)
 	AlSploitGhostB.BorderSizePixel = 0
-	AlSploitGhostB.TextSize = 25
+	AlSploitGhostB.TextSize = 25; AlSploitGhostB.TextColor3 = Color3.new(1, 1, 1)
 	AlSploitGhostB.Position = UDim2.new(0.597, 0, 0.577, 0)
 	AlSploitGhostB.Size = UDim2.new(0.135, 0, 0.09, 0)
 	AlSploitGhostB.Font = Enum.Font.GothamBold
@@ -427,9 +427,9 @@ local LoadingFrame = Instance.new("ImageLabel")
 	UIStroke_4.Parent = AlSploitGhostB
 
 	UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_4.Color = Color3.new(1, 0.84, 0.45)
+	UIStroke_4.Color = Color3.new(1, 0.82, 0.38)
 
-	UIGradient_4.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.5, 0.18)), ColorSequenceKeypoint.new(1, Color3.new(0.65, 0.04, 0.08))}
+	UIGradient_4.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.new(0.08, 0.42, 0.16)), ColorSequenceKeypoint.new(1, Color3.new(0.55, 0.04, 0.07))}
 	UIGradient_4.Parent = AlSploitGhostB
 
 	Socials.Parent = LoadingFrame
@@ -437,7 +437,7 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	Socials.BackgroundTransparency = 1
 	Socials.BorderSizePixel = 0
-	Socials.TextColor3 = Color3.new(1, 0.84, 0.45)
+	Socials.TextColor3 = Color3.new(1, 0.82, 0.38)
 	Socials.TextScaled = true
 	Socials.Position = UDim2.new(0, 0, 0.89, 0)
 	Socials.Size = UDim2.new(1, 0, 0.069, 0)
