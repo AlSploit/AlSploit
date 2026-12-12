@@ -247,8 +247,12 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	local UICorner = Instance.new("UICorner")
 	local UIStroke = Instance.new("UIStroke")
+	local UIGradient_Border = Instance.new("UIGradient") -- candy-cane stripe on border
 
 	local Title = Instance.new("ImageLabel")
+	local TitleStroke = Instance.new("UIStroke")
+
+	local Snowfall = Instance.new("ImageLabel") -- festive overlay
 
 	local LoadingBar = Instance.new("Frame")
 
@@ -262,15 +266,12 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	local Percentage = Instance.new("TextLabel")
 	local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
-	local PercentageStroke = Instance.new("UIStroke")
 
 	local DiscordUsername = Instance.new("TextLabel")
 	local UITextSizeConstraint_2 = Instance.new("UITextSizeConstraint")
-	local DiscordUsernameStroke = Instance.new("UIStroke")
 
 	local DiscordServer = Instance.new("TextLabel")
 	local UITextSizeConstraint_3 = Instance.new("UITextSizeConstraint")
-	local DiscordServerStroke = Instance.new("UIStroke")
 
 	local AlSpoitBlatant = Instance.new("TextButton")
 
@@ -286,7 +287,6 @@ local LoadingFrame = Instance.new("ImageLabel")
 
 	local Socials = Instance.new("TextLabel")
 	local UITextSizeConstraint_4 = Instance.new("UITextSizeConstraint")
-	local SocialsStroke = Instance.new("UIStroke")
 
 	-- Main frame
 	LoadingFrame.Parent = Parent
@@ -298,16 +298,40 @@ local LoadingFrame = Instance.new("ImageLabel")
 	LoadingFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
 	LoadingFrame.Image = "rbxassetid://17100395362"
 	LoadingFrame.Size = UDim2.new(0.479, 0, 0.461, 0)
+	LoadingFrame.ClipsDescendants = true
 
 	UICorner.CornerRadius = UDim.new(0.03, 0)
 	UICorner.Parent = LoadingFrame
 
-	-- Gold outer stroke instead of plain white, reads well against any bg
+	-- Candy-cane striped border (red/white alternating via tight gradient)
 	UIStroke.Parent = LoadingFrame
 	UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke.Color = Color3.fromRGB(212, 175, 55) -- gold
-	UIStroke.Thickness = 2
+	UIStroke.Thickness = 3
+	UIStroke.Color = Color3.new(1, 1, 1)
 
+	UIGradient_Border.Parent = UIStroke
+	UIGradient_Border.Color = ColorSequence.new{
+		ColorSequenceKeypoint.new(0.00, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.12, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.13, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.25, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.26, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.38, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.39, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.51, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.52, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.64, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.65, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.77, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(0.78, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.90, Color3.fromRGB(200, 20, 20)),
+		ColorSequenceKeypoint.new(0.91, Color3.new(1, 1, 1)),
+		ColorSequenceKeypoint.new(1.00, Color3.new(1, 1, 1)),
+	}
+	UIGradient_Border.Rotation = 45
+
+	-- Title (now gold-tinted regardless of source image color, via a stroke only;
+	-- if Title is an ImageLabel asset, ImageColor3 tints it — gold works well on dark bg)
 	Title.Parent = LoadingFrame
 	Title.Name = "Title"
 	Title.BackgroundTransparency = 1
@@ -315,34 +339,48 @@ local LoadingFrame = Instance.new("ImageLabel")
 	Title.ScaleType = Enum.ScaleType.Fit
 	Title.Position = UDim2.new(0, 0, 0.044, 0)
 	Title.Image = "rbxassetid://17100452624"
+	Title.ImageColor3 = Color3.fromRGB(255, 215, 0) -- gold tint, festive & readable on dark navy bg
 	Title.Size = UDim2.new(1, 0, 0.642, 0)
+
+	-- Snowfall overlay: looping scrolling texture for a subtle falling-snow effect
+	Snowfall.Parent = LoadingFrame
+	Snowfall.Name = "Snowfall"
+	Snowfall.BackgroundTransparency = 1
+	Snowfall.BorderSizePixel = 0
+	Snowfall.Image = "rbxassetid://0" -- replace with a snow/noise tile asset id you own or upload
+	Snowfall.ImageTransparency = 0.6
+	Snowfall.ScaleType = Enum.ScaleType.Tile
+	Snowfall.TileSize = UDim2.new(0, 128, 0, 128)
+	Snowfall.Size = UDim2.new(1, 0, 1, 0)
+	Snowfall.ZIndex = 1 -- keep behind text/buttons
 
 	-- Loading bar track: red -> green
 	LoadingBar.Parent = LoadingFrame
 	LoadingBar.Name = "LoadingBar"
-	LoadingBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20) -- dark base so gradient reads consistently
+	LoadingBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 	LoadingBar.BorderSizePixel = 0
 	LoadingBar.Position = UDim2.new(0.067, 0, 0.465, 0)
 	LoadingBar.Size = UDim2.new(0.853, 0, 0.028, 0)
+	LoadingBar.ZIndex = 2
 
 	UICorner_2.CornerRadius = UDim.new(0.7, 0)
 	UICorner_2.Parent = LoadingBar
 
 	UIGradient.Parent = LoadingBar
 	UIGradient.Color = ColorSequence.new{
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 0, 0)),    -- deep red
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 100, 0))    -- deep green
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 0, 0)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 100, 0))
 	}
 
 	UIStroke_2.Parent = LoadingBar
 	UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_2.Color = Color3.fromRGB(212, 175, 55) -- gold
+	UIStroke_2.Color = Color3.fromRGB(212, 175, 55)
 
-	-- Fill: bright red -> gold shimmer
 	Fill.Parent = LoadingBar
 	Fill.Name = "Fill"
 	Fill.BorderSizePixel = 0
 	Fill.Size = UDim2.new(0, 0, 1, 0)
+	Fill.ZIndex = 2
 
 	UIGradient_2.Color = ColorSequence.new{
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(200, 30, 30)),
@@ -353,84 +391,80 @@ local LoadingFrame = Instance.new("ImageLabel")
 	UICorner_3.CornerRadius = UDim.new(0.7, 0)
 	UICorner_3.Parent = Fill
 
-	-- Percentage text (white + black stroke = contrast-safe over any image)
+	-- Percentage / instruction text
 	Percentage.Parent = LoadingFrame
 	Percentage.Name = "Percentage"
 	Percentage.BackgroundTransparency = 1
 	Percentage.BorderSizePixel = 0
 	Percentage.TextColor3 = Color3.new(1, 1, 1)
+	Percentage.TextStrokeTransparency = 0
+	Percentage.TextStrokeColor3 = Color3.new(0, 0, 0)
 	Percentage.TextScaled = true
 	Percentage.Position = UDim2.new(0.347, 0, 0.326, 0)
 	Percentage.Size = UDim2.new(0.294, 0, 0.139, 0)
 	Percentage.Font = Enum.Font.GothamBold
 	Percentage.Text = "🎄 Pick Blatant / Ghost 🎄"
+	Percentage.ZIndex = 3
 
 	UITextSizeConstraint.Parent = Percentage
 	UITextSizeConstraint.MaxTextSize = 20
 
-	PercentageStroke.Parent = Percentage
-	PercentageStroke.Color = Color3.new(0, 0, 0)
-	PercentageStroke.Thickness = 1.5
-	PercentageStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-
-	-- Credits line
 	DiscordUsername.Parent = LoadingFrame
 	DiscordUsername.Name = "DiscordUsername"
 	DiscordUsername.BackgroundTransparency = 1
 	DiscordUsername.BorderSizePixel = 0
 	DiscordUsername.TextColor3 = Color3.new(1, 1, 1)
+	DiscordUsername.TextStrokeTransparency = 0
+	DiscordUsername.TextStrokeColor3 = Color3.new(0, 0, 0)
 	DiscordUsername.TextSize = 15.000
 	DiscordUsername.Position = UDim2.new(0, 0, 0.704, 0)
 	DiscordUsername.Size = UDim2.new(1, 0, 0.0972, 0)
 	DiscordUsername.Font = Enum.Font.GothamBold
 	DiscordUsername.Text = "Developed by godclutcher, with the help of Near, Stav, Blank, Hamza, Piston, Sown, Max & others."
+	DiscordUsername.ZIndex = 3
 
 	UITextSizeConstraint_2.Parent = DiscordUsername
 	UITextSizeConstraint_2.MaxTextSize = 16
 
-	DiscordUsernameStroke.Parent = DiscordUsername
-	DiscordUsernameStroke.Color = Color3.new(0, 0, 0)
-	DiscordUsernameStroke.Thickness = 1
-	DiscordUsernameStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-
-	-- Discord line, gold tint for festive accent
 	DiscordServer.Parent = LoadingFrame
 	DiscordServer.Name = "DiscordServer"
 	DiscordServer.BackgroundTransparency = 1
 	DiscordServer.BorderSizePixel = 0
 	DiscordServer.TextScaled = true
-	DiscordServer.TextColor3 = Color3.fromRGB(255, 215, 0) -- gold
+	DiscordServer.TextColor3 = Color3.fromRGB(255, 215, 0)
+	DiscordServer.TextStrokeTransparency = 0
+	DiscordServer.TextStrokeColor3 = Color3.new(0, 0, 0)
 	DiscordServer.Position = UDim2.new(0, 0, 0.822, 0)
 	DiscordServer.Size = UDim2.new(1, 0, 0.069, 0)
 	DiscordServer.Font = Enum.Font.GothamMedium
 	DiscordServer.Text = "🎁 Discord Server: discord.gg/Msud9c5YRS"
+	DiscordServer.ZIndex = 3
 
 	UITextSizeConstraint_3.Parent = DiscordServer
 	UITextSizeConstraint_3.MaxTextSize = 16
 
-	DiscordServerStroke.Parent = DiscordServer
-	DiscordServerStroke.Color = Color3.new(0, 0, 0)
-	DiscordServerStroke.Thickness = 1
-	DiscordServerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-
-	-- Blatant button: red/dark-red gradient, gold stroke
+	-- Blatant button (red)
 	AlSpoitBlatant.Parent = LoadingFrame
 	AlSpoitBlatant.Name = "AlSpoitBlatant"
 	AlSpoitBlatant.BackgroundColor3 = Color3.new(1, 1, 1)
 	AlSpoitBlatant.TextColor3 = Color3.new(1, 1, 1)
+	AlSpoitBlatant.TextStrokeTransparency = 0
+	AlSpoitBlatant.TextStrokeColor3 = Color3.new(0, 0, 0)
 	AlSpoitBlatant.BorderSizePixel = 0
 	AlSpoitBlatant.TextSize = 25
-	AlSpoitBlatant.Position = UDim2.new(0.256, 0, 0.577, 0)
-	AlSpoitBlatant.Size = UDim2.new(0.135, 0, 0.09, 0)
 	AlSpoitBlatant.Font = Enum.Font.GothamBold
 	AlSpoitBlatant.Text = "Blatant"
+	AlSpoitBlatant.Position = UDim2.new(0.256, 0, 0.577, 0)
+	AlSpoitBlatant.Size = UDim2.new(0.135, 0, 0.09, 0)
+	AlSpoitBlatant.ZIndex = 3
+	AlSpoitBlatant.AutoButtonColor = false
 
 	UICorner_4.CornerRadius = UDim.new(0.1, 0)
 	UICorner_4.Parent = AlSpoitBlatant
 
 	UIStroke_3.Parent = AlSpoitBlatant
 	UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_3.Color = Color3.fromRGB(212, 175, 55) -- gold
+	UIStroke_3.Color = Color3.fromRGB(212, 175, 55)
 	UIStroke_3.Thickness = 1.5
 
 	UIGradient_3.Color = ColorSequence.new{
@@ -439,24 +473,28 @@ local LoadingFrame = Instance.new("ImageLabel")
 	}
 	UIGradient_3.Parent = AlSpoitBlatant
 
-	-- Ghost button: green/dark-green gradient, gold stroke
+	-- Ghost button (green)
 	AlSploitGhostB.Parent = LoadingFrame
 	AlSploitGhostB.Name = "AlSploitGhost"
 	AlSploitGhostB.BackgroundColor3 = Color3.new(1, 1, 1)
 	AlSploitGhostB.TextColor3 = Color3.new(1, 1, 1)
+	AlSploitGhostB.TextStrokeTransparency = 0
+	AlSploitGhostB.TextStrokeColor3 = Color3.new(0, 0, 0)
 	AlSploitGhostB.BorderSizePixel = 0
 	AlSploitGhostB.TextSize = 25
-	AlSploitGhostB.Position = UDim2.new(0.597, 0, 0.577, 0)
-	AlSploitGhostB.Size = UDim2.new(0.135, 0, 0.09, 0)
 	AlSploitGhostB.Font = Enum.Font.GothamBold
 	AlSploitGhostB.Text = "Ghost"
+	AlSploitGhostB.Position = UDim2.new(0.597, 0, 0.577, 0)
+	AlSploitGhostB.Size = UDim2.new(0.135, 0, 0.09, 0)
+	AlSploitGhostB.ZIndex = 3
+	AlSploitGhostB.AutoButtonColor = false
 
 	UICorner_5.CornerRadius = UDim.new(0.1, 0)
 	UICorner_5.Parent = AlSploitGhostB
 
 	UIStroke_4.Parent = AlSploitGhostB
 	UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke_4.Color = Color3.fromRGB(212, 175, 55) -- gold
+	UIStroke_4.Color = Color3.fromRGB(212, 175, 55)
 	UIStroke_4.Thickness = 1.5
 
 	UIGradient_4.Color = ColorSequence.new{
@@ -465,25 +503,22 @@ local LoadingFrame = Instance.new("ImageLabel")
 	}
 	UIGradient_4.Parent = AlSploitGhostB
 
-	-- Socials line
 	Socials.Parent = LoadingFrame
 	Socials.Name = "Socials"
 	Socials.BackgroundTransparency = 1
 	Socials.BorderSizePixel = 0
 	Socials.TextScaled = true
 	Socials.TextColor3 = Color3.new(1, 1, 1)
+	Socials.TextStrokeTransparency = 0
+	Socials.TextStrokeColor3 = Color3.new(0, 0, 0)
 	Socials.Position = UDim2.new(0, 0, 0.89, 0)
 	Socials.Size = UDim2.new(1, 0, 0.069, 0)
 	Socials.Font = Enum.Font.GothamMedium
 	Socials.Text = "❄️ YouTube: @BedwarsShowcaser"
+	Socials.ZIndex = 3
 
 	UITextSizeConstraint_4.Parent = Socials
 	UITextSizeConstraint_4.MaxTextSize = 16
-
-	SocialsStroke.Parent = Socials
-	SocialsStroke.Color = Color3.new(0, 0, 0)
-	SocialsStroke.Thickness = 1
-	SocialsStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 
 	return AlSpoitBlatant, AlSploitGhostB, LoadingFrame, Percentage, Fill
 end
